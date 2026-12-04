@@ -52,6 +52,10 @@ R7F701684（RH850／F1KM-S1）的 standalone、非破壞性通訊測試。PC wor
 
 ## 建置與產物
 
+以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
+
+<details><summary>選用命令列建置</summary>
+
 在 CS+ CC 開啟 `Sample_Project_RH850_S1_CAN_Transfer.mtpj`，以 CC-RH V2.07.00 Rebuild。所選 Device 為 R7F701684。
 
 燒錄器映像為：
@@ -66,6 +70,8 @@ R7F701684（RH850／F1KM-S1）的 standalone、非破壞性通訊測試。PC wor
 .\scripts\build_rh850_can_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer -Prepare
 .\scripts\test_rh850_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer
 ```
+
+</details>
 
 - `-DeviceProject` 為此 checkout 的相對或絕對位置。
 - `-Prepare` 只核對受管理的 source registrations 與 generated vector projection，保留 SC sources，並在 Tool tmp 備份 MTPJ。SC 重新產生後執行此入口。
@@ -197,3 +203,10 @@ Format 範例與 mode table 見 [RH850 Log 指南](https://released.github.io/sl
 - 診斷 UART0 使用 115200、8-N-1。Terminal TX 接 Device UART0 RX，兩端共地。
 - 傳送 `z` 或 `Z`，由前景迴圈要求一般 MCU reset。
 - App 重啟沿用既有 Boot／App 驗證流程。Tool Enter Boot 仍為獨立的更新模式操作。
+
+## 角色與啟動流程
+
+- 角色：Transfer。
+- [RH850／CAN Boot／App 流程與平台差異](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can)。
+- Transfer 使用自己的 programmer HEX，不進入 Flash 更新路徑。
+- Boot 與 App 維持配對的映像及 IRQ 契約。

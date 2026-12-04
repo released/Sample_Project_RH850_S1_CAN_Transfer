@@ -64,6 +64,10 @@ CAN0/2/3/5 require board-level routing and compatible external transceivers.
 
 ## Build and artifact
 
+Open this project's `.mtpj` in CS+ with CC-RH and select **Build / Rebuild**. Existing project build hooks run automatically.
+
+<details><summary>Optional command-line build</summary>
+
 Open `Sample_Project_RH850_S1_CAN_Transfer.mtpj` in CS+ CC and rebuild with
 CC-RH V2.07.00. The selected device is R7F701684.
 
@@ -80,6 +84,8 @@ From the companion `simple_renesas_isp_tool` checkout, the PowerShell entry is:
 .\scripts\build_rh850_can_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer -Prepare
 .\scripts\test_rh850_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer
 ```
+
+</details>
 
 `-DeviceProject` is the relative or absolute location of this checkout.
 `-Prepare` reconciles only owned source registrations and the generated vector
@@ -244,3 +250,10 @@ Format examples and the mode table are described in the
 - Diagnostic UART0 uses115200,8-N-1. Terminal TX connects to device UART0 RX with a common ground.
 - Sending `z` or `Z` requests a normal MCU reset from the foreground loop.
 - App restart follows the existing Boot/App validation flow. Tool Enter Boot remains the separate update-mode operation.
+
+## Role and startup flow
+
+- Role: Transfer.
+- [RH850 / CAN Boot/App flow and platform differences](https://released.github.io/slide_boot_loader_for_RH850/architecture.html#boot-flow-rh850-can).
+- Transfer uses its own programmer HEX and has no Flash-update path.
+- Boot and App must retain matching image and IRQ contracts.
