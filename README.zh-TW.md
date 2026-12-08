@@ -54,8 +54,6 @@ R7F701684（RH850／F1KM-S1）的 standalone、非破壞性通訊測試。PC wor
 
 以 CS+ 與 CC-RH 開啟此工程的 `.mtpj`，執行 **Build / Rebuild**。既有工程建置 hooks 會自動執行。
 
-<details><summary>選用命令列建置</summary>
-
 在 CS+ CC 開啟 `Sample_Project_RH850_S1_CAN_Transfer.mtpj`，以 CC-RH V2.07.00 Rebuild。所選 Device 為 R7F701684。
 
 燒錄器映像為：
@@ -63,15 +61,6 @@ R7F701684（RH850／F1KM-S1）的 standalone、非破壞性通訊測試。PC wor
 `DefaultBuild/Sample_Project_RH850_S1_CAN_Transfer.mot`
 
 此映像從位址零開始，包含 standalone runtime，不是 Boot-only 映像，也不是 Tool CAN Upgrade BIN。
-
-配套 `simple_renesas_isp_tool` checkout 也提供選用的 PowerShell 入口：
-
-```powershell
-.\scripts\build_rh850_can_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer -Prepare
-.\scripts\test_rh850_transfer.ps1 -DeviceProject ..\Sample_Project_RH850_S1_CAN_Transfer
-```
-
-</details>
 
 - `-DeviceProject` 為此 checkout 的相對或絕對位置。
 - `-Prepare` 只核對受管理的 source registrations 與 generated vector projection，保留 SC sources，並在 Tool tmp 備份 MTPJ。SC 重新產生後執行此入口。
@@ -142,11 +131,10 @@ Custom Transfer v1 使用八字元 label。`R7F70168` 是短 label，不是完�
 
 ## 專案配置與獨立建置
 
-此專案包含自己的來源碼、設定 header 與建置工具，不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。可在 CS+ 執行 Rebuild，或使用以下本地 PowerShell 入口：
-
-```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-```
+- 此專案包含自己的來源碼、設定 header 與建置工具。
+- 不需要相鄰的 Boot、App 或 Transfer checkout 才能編譯。
+- 資料夾名稱須與 `.mtpj` 檔名相符，必要時移除 ZIP 下載附加的尾碼。
+- 在 CS+ 開啟工程，選擇 `DefaultBuild`，再執行 **Build / Rebuild**。既有工程 hooks 會自動執行。
 
 | 位置 | 責任 |
 | --- | --- |
